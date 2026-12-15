@@ -341,7 +341,19 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     .skill-card:hover .skill-icon { transform: scale(1.15) rotate(-5deg); }
     .skill-icon { font-size: 2rem; margin-bottom: 0.6rem; display: block; transition: transform var(--transition); position: relative; z-index: 1; }
     .skill-name { font-size: 0.82rem; font-weight: 600; color: var(--text); position: relative; z-index: 1; }
-    .skill-note { font-size: 0.7rem; line-height: 1.35; margin-top: 0.4rem; color: var(--text2); position: relative; z-index: 1; }
+    .skill-panel { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 0.4rem 1.5rem; }
+    .skill-row { display: grid; grid-template-columns: 215px 1fr; gap: 1.25rem; align-items: center; padding: 0.9rem 0; }
+    .skill-row + .skill-row { border-top: 1px solid var(--border); }
+    .skill-row-title { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 0.6rem; margin: 0; }
+    .skill-row-title i { color: var(--accent2); width: 1.2rem; text-align: center; }
+    .skill-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; }
+    .skill-chips li { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 500; color: var(--text); background: var(--surface); border: 1px solid var(--border2); border-radius: 8px; padding: 0.35rem 0.7rem; transition: border-color var(--transition); }
+    .skill-chips li:hover { border-color: var(--accent); }
+    .skill-chips li i { color: var(--accent); font-size: 0.85rem; }
+    @media (max-width: 700px) {
+      .skill-panel { padding: 0.2rem 1rem; }
+      .skill-row { grid-template-columns: 1fr; gap: 0.6rem; }
+    }
     .skill-level {
       margin-top: 0.5rem; height: 3px; background: var(--border);
       border-radius: 3px; overflow: hidden; position: relative; z-index: 1;
@@ -816,286 +828,92 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       <p class="section-desc">A curated set of technologies I work with daily to build production-ready systems.</p>
     </div>
 
-    <div class="skill-cat-title reveal"><i class="fas fa-server"></i> Backend & Core</div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <span class="skill-icon"><i class="fas fa-mug-hot"></i></span>
-        <div class="skill-name">Java</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:92%"></div></div>
+    <div class="skill-panel reveal">
+      <div class="skill-row">
+        <h3 class="skill-row-title"><i class="fas fa-server"></i> Backend & Core</h3>
+        <ul class="skill-chips">
+          <li><i class="fas fa-mug-hot"></i> Java</li>
+          <li><i class="fas fa-leaf"></i> Spring Boot</li>
+          <li><i class="fas fa-sitemap"></i> Microservices</li>
+          <li><i class="fas fa-plug"></i> REST APIs</li>
+          <li><i class="fas fa-cloud"></i> Spring Cloud</li>
+          <li><i class="fas fa-door-open"></i> API Gateway</li>
+          <li><i class="fas fa-table-cells"></i> Hibernate / JPA</li>
+          <li><i class="fab fa-java"></i> J2EE</li>
+          <li><i class="fas fa-layer-group"></i> Struts 2.0</li>
+          <li><i class="fas fa-book-open"></i> Swagger</li>
+        </ul>
       </div>
-      <div class="skill-card reveal reveal-delay-1">
-        <span class="skill-icon"><i class="fas fa-leaf"></i></span>
-        <div class="skill-name">Spring Boot</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:88%"></div></div>
+      <div class="skill-row">
+        <h3 class="skill-row-title"><i class="fas fa-robot"></i> AI & GenAI</h3>
+        <ul class="skill-chips">
+          <li><i class="fas fa-brain"></i> LLM Solutions</li>
+          <li><i class="fas fa-leaf"></i> Spring AI</li>
+          <li><i class="fas fa-magnifying-glass"></i> RAG</li>
+          <li><i class="fas fa-circle-nodes"></i> MCP</li>
+          <li><i class="fas fa-wand-magic-sparkles"></i> AI Integration</li>
+        </ul>
       </div>
-      <div class="skill-card reveal reveal-delay-2">
-        <span class="skill-icon"><i class="fas fa-sitemap"></i></span>
-        <div class="skill-name">Microservices</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:85%"></div></div>
+      <div class="skill-row">
+        <h3 class="skill-row-title"><i class="fas fa-laptop-code"></i> Frontend</h3>
+        <ul class="skill-chips">
+          <li><i class="fab fa-angular"></i> Angular</li>
+          <li><i class="fas fa-code"></i> TypeScript</li>
+          <li><i class="fab fa-js"></i> JavaScript</li>
+          <li><i class="fab fa-react"></i> React</li>
+          <li><i class="fab fa-html5"></i> HTML5</li>
+          <li><i class="fab fa-css3-alt"></i> CSS3</li>
+          <li><i class="fab fa-bootstrap"></i> Bootstrap</li>
+        </ul>
       </div>
-      <div class="skill-card reveal reveal-delay-3">
-        <span class="skill-icon"><i class="fas fa-plug"></i></span>
-        <div class="skill-name">REST APIs</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:90%"></div></div>
+      <div class="skill-row">
+        <h3 class="skill-row-title"><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
+        <ul class="skill-chips">
+          <li><i class="fab fa-aws"></i> AWS</li>
+          <li><i class="fas fa-cloud"></i> Azure</li>
+          <li><i class="fab fa-docker"></i> Docker</li>
+          <li><i class="fas fa-dharmachakra"></i> Kubernetes</li>
+          <li><i class="fas fa-cogs"></i> Jenkins</li>
+          <li><i class="fab fa-github"></i> Git / GitHub</li>
+          <li><i class="fas fa-infinity"></i> CI/CD</li>
+          <li><i class="fas fa-box-open"></i> Maven</li>
+          <li><i class="fas fa-server"></i> Tomcat / WebLogic</li>
+        </ul>
       </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-cloud"></i></span>
-        <div class="skill-name">Spring Cloud</div>
-        <div class="skill-note">Distributed services</div>
+      <div class="skill-row">
+        <h3 class="skill-row-title"><i class="fas fa-database"></i> Data & Messaging</h3>
+        <ul class="skill-chips">
+          <li><i class="fas fa-database"></i> SQL / MySQL</li>
+          <li><i class="fas fa-database"></i> PostgreSQL</li>
+          <li><i class="fas fa-database"></i> Oracle</li>
+          <li><i class="fas fa-leaf"></i> MongoDB</li>
+          <li><i class="fas fa-project-diagram"></i> ArangoDB</li>
+          <li><i class="fas fa-stream"></i> Kafka</li>
+          <li><i class="fas fa-bolt"></i> Redis</li>
+          <li><i class="fas fa-tower-broadcast"></i> Event-Driven</li>
+        </ul>
       </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-door-open"></i></span>
-        <div class="skill-name">API Gateway</div>
-        <div class="skill-note">Eureka discovery</div>
+      <div class="skill-row">
+        <h3 class="skill-row-title"><i class="fas fa-shield-halved"></i> Security & Monitoring</h3>
+        <ul class="skill-chips">
+          <li><i class="fas fa-shield-halved"></i> Spring Security</li>
+          <li><i class="fas fa-key"></i> JWT</li>
+          <li><i class="fas fa-lock"></i> OAuth2</li>
+          <li><i class="fas fa-id-badge"></i> OKTA</li>
+          <li><i class="fas fa-fire"></i> Prometheus</li>
+          <li><i class="fas fa-chart-line"></i> Grafana</li>
+        </ul>
       </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-table-cells"></i></span>
-        <div class="skill-name">Hibernate / JPA</div>
-        <div class="skill-note">ORM &amp; persistence</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fab fa-java"></i></span>
-        <div class="skill-name">J2EE</div>
-        <div class="skill-note">Enterprise Java</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-layer-group"></i></span>
-        <div class="skill-name">Struts 2.0</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:85%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-book-open"></i></span>
-        <div class="skill-name">Swagger</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-    </div>
-
-    <div class="skill-cat-title reveal"><i class="fas fa-robot"></i> AI & GenAI</div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <span class="skill-icon"><i class="fas fa-brain"></i></span>
-        <div class="skill-name">LLM Solutions</div>
-        <div class="skill-note">LLM-based apps</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-1">
-        <span class="skill-icon"><i class="fas fa-leaf"></i></span>
-        <div class="skill-name">Spring AI</div>
-        <div class="skill-note">AI in Java apps</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-2">
-        <span class="skill-icon"><i class="fas fa-magnifying-glass"></i></span>
-        <div class="skill-name">RAG</div>
-        <div class="skill-note">Retrieval-augmented generation</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-3">
-        <span class="skill-icon"><i class="fas fa-circle-nodes"></i></span>
-        <div class="skill-name">MCP</div>
-        <div class="skill-note">Model Context Protocol</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-wand-magic-sparkles"></i></span>
-        <div class="skill-name">AI Integration</div>
-        <div class="skill-note">Enterprise workflows</div>
-      </div>
-    </div>
-
-    <div class="skill-cat-title reveal"><i class="fas fa-laptop-code"></i> Frontend</div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <span class="skill-icon"><i class="fab fa-angular"></i></span>
-        <div class="skill-name">Angular</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:85%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-1">
-        <span class="skill-icon"><i class="fas fa-code"></i></span>
-        <div class="skill-name">TypeScript</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-2">
-        <span class="skill-icon"><i class="fab fa-js"></i></span>
-        <div class="skill-name">JavaScript</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-3">
-        <span class="skill-icon"><i class="fab fa-react"></i></span>
-        <div class="skill-name">React</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fab fa-html5"></i></span>
-        <div class="skill-name">HTML5</div>
-        <div class="skill-note">Semantic markup</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fab fa-css3-alt"></i></span>
-        <div class="skill-name">CSS3</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fab fa-bootstrap"></i></span>
-        <div class="skill-name">Bootstrap</div>
-        <div class="skill-note">Responsive UI</div>
-      </div>
-    </div>
-
-    <div class="skill-cat-title reveal"><i class="fas fa-cloud"></i> Cloud & DevOps</div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <span class="skill-icon"><i class="fab fa-aws"></i></span>
-        <div class="skill-name">AWS</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:78%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-1">
-        <span class="skill-icon"><i class="fas fa-cloud"></i></span>
-        <div class="skill-name">Azure</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:82%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-2">
-        <span class="skill-icon"><i class="fab fa-docker"></i></span>
-        <div class="skill-name">Docker</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:82%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-3">
-        <span class="skill-icon"><i class="fas fa-dharmachakra"></i></span>
-        <div class="skill-name">Kubernetes</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:75%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-cogs"></i></span>
-        <div class="skill-name">Jenkins</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fab fa-github"></i></span>
-        <div class="skill-name">Git / GitHub</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:90%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-infinity"></i></span>
-        <div class="skill-name">CI/CD</div>
-        <div class="skill-note">Automated pipelines</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-box-open"></i></span>
-        <div class="skill-name">Maven</div>
-        <div class="skill-note">Build &amp; dependencies</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-server"></i></span>
-        <div class="skill-name">Tomcat / WebLogic</div>
-        <div class="skill-note">App servers</div>
-      </div>
-    </div>
-
-    <div class="skill-cat-title reveal"><i class="fas fa-database"></i> Data & Messaging</div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <span class="skill-icon"><i class="fas fa-database"></i></span>
-        <div class="skill-name">SQL / MySQL</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:84%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-1">
-        <span class="skill-icon"><i class="fas fa-database"></i></span>
-        <div class="skill-name">PostgreSQL</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-2">
-        <span class="skill-icon"><i class="fas fa-database"></i></span>
-        <div class="skill-name">Oracle</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-3">
-        <span class="skill-icon"><i class="fas fa-leaf"></i></span>
-        <div class="skill-name">MongoDB</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-project-diagram"></i></span>
-        <div class="skill-name">ArangoDB</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-stream"></i></span>
-        <div class="skill-name">Kafka</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-bolt"></i></span>
-        <div class="skill-name">Redis</div>
-        <div class="skill-note">Caching</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-tower-broadcast"></i></span>
-        <div class="skill-name">Event-Driven</div>
-        <div class="skill-note">Architecture</div>
-      </div>
-    </div>
-
-    <div class="skill-cat-title reveal"><i class="fas fa-shield-halved"></i> Security & Monitoring</div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <span class="skill-icon"><i class="fas fa-shield-halved"></i></span>
-        <div class="skill-name">Spring Security</div>
-        <div class="skill-note">Auth &amp; access</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-1">
-        <span class="skill-icon"><i class="fas fa-key"></i></span>
-        <div class="skill-name">JWT</div>
-        <div class="skill-note">Token auth</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-2">
-        <span class="skill-icon"><i class="fas fa-lock"></i></span>
-        <div class="skill-name">OAuth2</div>
-        <div class="skill-note">Authorization</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-3">
-        <span class="skill-icon"><i class="fas fa-id-badge"></i></span>
-        <div class="skill-name">OKTA</div>
-        <div class="skill-note">Single sign-on</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-fire"></i></span>
-        <div class="skill-name">Prometheus</div>
-        <div class="skill-note">Metrics</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-chart-line"></i></span>
-        <div class="skill-name">Grafana</div>
-        <div class="skill-note">Dashboards</div>
-      </div>
-    </div>
-
-    <div class="skill-cat-title reveal"><i class="fas fa-compass-drafting"></i> Architecture & Leadership</div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <span class="skill-icon"><i class="fas fa-compass-drafting"></i></span>
-        <div class="skill-name">System Design</div>
-        <div class="skill-note">Scalable systems</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-1">
-        <span class="skill-icon"><i class="fas fa-shapes"></i></span>
-        <div class="skill-name">Design Patterns</div>
-        <div class="skill-note">Clean code</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-2">
-        <span class="skill-icon"><i class="fas fa-code"></i></span>
-        <div class="skill-name">DSA</div>
-        <div class="skill-level"><div class="skill-level-bar" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal reveal-delay-3">
-        <span class="skill-icon"><i class="fas fa-arrows-spin"></i></span>
-        <div class="skill-name">Agile / Scrum</div>
-        <div class="skill-note">Sprint planning</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-people-group"></i></span>
-        <div class="skill-name">Team Leadership</div>
-        <div class="skill-note">Mentoring &amp; reviews</div>
-      </div>
-      <div class="skill-card reveal reveal-delay-4">
-        <span class="skill-icon"><i class="fas fa-handshake"></i></span>
-        <div class="skill-name">Stakeholders</div>
-        <div class="skill-note">Management</div>
+      <div class="skill-row">
+        <h3 class="skill-row-title"><i class="fas fa-compass-drafting"></i> Architecture & Leadership</h3>
+        <ul class="skill-chips">
+          <li><i class="fas fa-compass-drafting"></i> System Design</li>
+          <li><i class="fas fa-shapes"></i> Design Patterns</li>
+          <li><i class="fas fa-code"></i> DSA</li>
+          <li><i class="fas fa-arrows-spin"></i> Agile / Scrum</li>
+          <li><i class="fas fa-people-group"></i> Team Leadership</li>
+          <li><i class="fas fa-handshake"></i> Stakeholder Management</li>
+        </ul>
       </div>
     </div>
   </div>
